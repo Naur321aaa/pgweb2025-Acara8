@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Input Penduduk</title> <!-- Judul halaman -->
+</head>
+
+<body>
+    <h2>Form Input</h2> <!-- Judul form -->
+
+    <form action="input.php" onsubmit="return validateForm()" method="post">
+    <label for="kecamatan">Kecamatan:</label><br>
+    <input type="text" id="kecamatan" name="kecamatan" value=""><br> <!-- Input kecamatan -->
+
+    <label for="longitude">Longitude:</label><br>
+    <input type="text" id="longitude" name="longitude" value=""><br> <!-- Input Longitude -->
+
+    <label for="latitude">Latitude:</label><br>
+    <input type="text" id="latitude" name="latitude" value=""><br> <!-- Input Latitude -->
+
+    <label for="luas">Luas:</label><br>
+    <input type="text" id="luas" name="luas" value=""><br> <!-- Input luas wilayah -->
+
+    <label for="jumlah_penduduk">Jumlah Penduduk:</label><br>
+    <input type="text" id="jumlah_penduduk" name="jumlah_penduduk" value=""><br><br> <!-- Input jumlah penduduk -->
+
+    <input type="submit" value="Submit"> <!-- Tombol submit -->
+</form>
+
+    <p id="informasi"></p> <!-- Tempat menampilkan pesan validasi -->
+
+    <script>
+        // Fungsi untuk validasi form sebelum dikirim
+        function validateForm() {
+            let luas = document.getElementById("luas").value; // Mengambil nilai luas
+            let text = ""; // Variabel untuk pesan error
+
+            // Cek apakah luas bukan angka atau kurang dari 1
+            // isNaN adalah is Not a Number yang akan mengembalikan true jika value bukan angka, dan false jika value adalah angka
+            if (isNaN(luas) || luas < 1) {
+                text = "Data luas harus angka dan tidak boleh bernilai negatif"; // Pesan error
+                event.preventDefault(); // Menghentikan pengiriman form
+            }
+
+            // Tampilkan pesan validasi di paragraf informasi
+            document.getElementById("informasi").innerHTML = text;
+        } 
+    </script>
+</body>
+
+</html>
